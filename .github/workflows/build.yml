@@ -15,6 +15,10 @@ jobs:
           mkdir proj
           unzip -q ./*.zip -d proj
 
+      - name: Fix build flags
+        run: |
+          sed -i 's/-fvisibility=hidden/-fvisibility=hidden -fno-threadsafe-statics/; s/-llog/-llog -lstdc++/' proj/jni/Android.mk
+
       - name: Build arm64 library
         working-directory: proj
         run: |
